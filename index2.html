@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STO Technologies — Precision Engineering for the Digital Age</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0b0e14;
+  --ink2:#1c2333;
+  --mid:#4a5568;
+  --muted:#8492a6;
+  --line:#e2e8f0;
+  --bg:#fafbfc;
+  --white:#ffffff;
+  --blue:#0047d4;
+  --blue-lt:#e8efff;
+  --blue-mid:#2563eb;
+  --cyan:#00b4d8;
+  --accent:#f0b429;
+  --red:#e63946;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--white);color:var(--ink);overflow-x:hidden;cursor:none;}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;z-index:9999;pointer-events:none;mix-blend-mode:difference;}
+.cur-dot{width:8px;height:8px;background:white;border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cur-ring{width:36px;height:36px;border:1.5px solid white;border-radius:50%;transform:translate(-50%,-50%);transition:all .15s ease;position:absolute;top:0;left:0;}
+body:hover .cur-dot{width:8px;height:8px;}
+a:hover~.cursor .cur-dot,button:hover~.cursor .cur-dot{width:12px;height:12px;}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9998;width:0%;transition:width .1s linear;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:68px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  transition:all .3s;
+}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-box{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;
+  background:var(--ink);
+  border-radius:8px;
+  font-family:var(--serif);font-weight:700;font-size:16px;
+  color:white;letter-spacing:.5px;
+}
+.logo-full{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--ink);letter-spacing:-.3px;}
+.logo-full span{color:var(--blue);}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-menu a{
+  font-size:14px;font-weight:500;color:var(--mid);
+  text-decoration:none;padding:8px 16px;
+  border-radius:8px;transition:all .2s;letter-spacing:-.1px;
+}
+.nav-menu a:hover{color:var(--ink);background:var(--bg);}
+.nav-btn{
+  background:var(--ink);color:white;
+  font-family:var(--sans);font-size:13px;font-weight:600;
+  padding:10px 22px;border-radius:8px;
+  text-decoration:none;letter-spacing:.2px;
+  transition:background .2s,transform .2s;
+  border:none;cursor:none;
+}
+.nav-btn:hover{background:var(--blue);transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  margin-top:68px;
+  min-height:calc(100vh - 68px);
+  position:relative;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.hero-slides{flex:1;position:relative;}
+.hslide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;
+  opacity:0;transition:opacity 1s var(--ease);pointer-events:none;
+}
+.hslide.active{opacity:1;pointer-events:all;}
+.hs-bg{
+  position:absolute;inset:0;z-index:0;
+  transition:transform 8s linear;
+}
+.s1 .hs-bg{background:linear-gradient(135deg,#f8faff 0%,#eef3ff 40%,#e0ecff 100%);}
+.s2 .hs-bg{background:linear-gradient(135deg,#f0fafa 0%,#e0f5f9 40%,#cceeff 100%);}
+.s3 .hs-bg{background:linear-gradient(135deg,#fffdf5 0%,#fff8e6 40%,#fff0c8 100%);}
+.s4 .hs-bg{background:linear-gradient(135deg,#f5f0ff 0%,#ede0ff 40%,#e0d0ff 100%);}
+
+/* geometric accent */
+.hs-geo{
+  position:absolute;right:-60px;top:50%;transform:translateY(-50%);
+  width:500px;height:500px;pointer-events:none;z-index:1;
+}
+
+.hs-inner{
+  position:relative;z-index:2;
+  max-width:1240px;margin:0 auto;width:100%;
+  padding:0 60px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.hs-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:24px;
+}
+.hs-tag::before{content:'';display:block;width:24px;height:2px;background:var(--blue);}
+.hs-h1{
+  font-family:var(--serif);
+  font-size:clamp(44px,5.5vw,72px);
+  font-weight:300;line-height:1.1;
+  color:var(--ink);letter-spacing:-2px;
+  margin-bottom:22px;
+}
+.hs-h1 strong{font-weight:700;display:block;}
+.hs-h1 em{font-style:italic;color:var(--blue);}
+.hs-p{
+  font-size:16px;line-height:1.75;
+  color:var(--mid);max-width:440px;margin-bottom:40px;
+  font-weight:400;
+}
+.hs-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.btn-ink{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ink);color:white;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:14px 28px;border-radius:8px;text-decoration:none;
+  transition:background .2s,transform .2s,box-shadow .2s;
+  letter-spacing:.1px;
+}
+.btn-ink:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,71,212,.25);}
+.btn-line{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--line);color:var(--ink);
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  padding:13px 26px;border-radius:8px;text-decoration:none;
+  transition:all .2s;letter-spacing:.1px;
+}
+.btn-line:hover{border-color:var(--ink);background:var(--ink);color:white;}
+
+/* hero visual */
+.hs-visual{display:flex;align-items:center;justify-content:center;position:relative;}
+.hv-card{
+  background:white;
+  border-radius:20px;
+  border:1px solid rgba(0,0,0,.07);
+  box-shadow:0 40px 80px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.03);
+  padding:32px;width:100%;max-width:400px;
+  position:relative;overflow:hidden;
+}
+.hv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+.hv-screen{
+  height:200px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;position:relative;overflow:hidden;
+}
+.s1 .hv-screen{background:linear-gradient(135deg,#dceeff,#b8d9ff);}
+.s2 .hv-screen{background:linear-gradient(135deg,#d0f5f9,#a0e8ef);}
+.s3 .hv-screen{background:linear-gradient(135deg,#fff0c8,#fde08a);}
+.s4 .hv-screen{background:linear-gradient(135deg,#e8d8ff,#d0b8ff);}
+.hv-icon{width:72px;opacity:.85;z-index:1;}
+.hv-chip{
+  position:absolute;top:12px;right:12px;
+  background:white;border-radius:8px;padding:6px 12px;
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+  color:var(--blue);box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.hv-meta{display:flex;align-items:center;justify-content:space-between;}
+.hv-name{font-size:15px;font-weight:700;color:var(--ink);}
+.hv-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.hv-badge{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:#16a34a;
+  background:#f0fdf4;padding:5px 10px;border-radius:100px;
+  border:1px solid #bbf7d0;
+}
+.hv-badge::before{content:'';width:6px;height:6px;background:#16a34a;border-radius:50%;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* slide nav */
+.hero-footer{
+  position:absolute;bottom:0;left:0;right:0;z-index:10;
+  display:flex;align-items:stretch;
+  border-top:1px solid rgba(0,0,0,.08);
+  background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+}
+.hf-item{
+  flex:1;padding:16px 24px;
+  display:flex;align-items:center;gap:16px;
+  border-right:1px solid rgba(0,0,0,.08);
+  cursor:none;transition:background .2s;
+  position:relative;overflow:hidden;
+}
+.hf-item:last-child{border-right:none;}
+.hf-item:hover,.hf-item.active{background:var(--blue-lt);}
+.hf-item.active .hf-num{color:var(--blue);}
+.hf-prog{
+  position:absolute;bottom:0;left:0;height:2px;
+  background:var(--blue);width:0%;transition:width .1s linear;
+}
+.hf-num{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--line);transition:color .3s;min-width:32px;}
+.hf-info{}
+.hf-title{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.1px;}
+.hf-desc{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  background:var(--ink);overflow:hidden;padding:14px 0;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.marquee-track{
+  display:flex;gap:60px;align-items:center;
+  animation:marquee 28s linear infinite;white-space:nowrap;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-size:13px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.45);
+  display:flex;align-items:center;gap:20px;
+}
+.marquee-item::after{content:'✦';font-size:10px;color:var(--blue-mid);opacity:.7;}
+
+/* ── SECTION COMMON ── */
+section{padding:100px 60px;}
+.si{max-width:1240px;margin:0 auto;}
+.s-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;
+}
+.s-eyebrow::before{content:'';display:block;width:20px;height:2px;background:var(--blue);}
+.s-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,3.8vw,52px);
+  font-weight:300;color:var(--ink);
+  line-height:1.15;letter-spacing:-1.5px;margin-bottom:16px;
+}
+.s-title strong{font-weight:700;}
+.s-body{font-size:16px;line-height:1.75;color:var(--mid);max-width:520px;margin-bottom:56px;}
+
+/* ── PRODUCTS ── */
+.prod-section{background:var(--bg);}
+.prod-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;flex-wrap:wrap;gap:24px;}
+.prod-header .s-body{margin-bottom:0;}
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  border:2px solid var(--line);
+  border-radius:16px;overflow:hidden;
+}
+.pc{
+  background:white;padding:36px 32px;
+  transition:all .25s var(--ease);
+  position:relative;overflow:hidden;
+  cursor:none;
+}
+.pc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:0;
+  background:linear-gradient(180deg,transparent,rgba(0,71,212,.03));
+  transition:height .3s;
+}
+.pc:hover{background:#fafcff;z-index:1;box-shadow:0 0 0 2px var(--blue) inset;}
+.pc:hover::after{height:100%;}
+.pc-num{
+  font-family:var(--serif);font-size:44px;font-weight:300;
+  color:var(--line);letter-spacing:-2px;margin-bottom:20px;
+  line-height:1;
+}
+.pc:hover .pc-num{color:rgba(0,71,212,.2);}
+.pc-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;
+}
+.pc-tag{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+}
+.pc-name{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3;}
+.pc-desc{font-size:13px;line-height:1.65;color:var(--mid);}
+.pc-arrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;color:var(--blue);
+  margin-top:18px;opacity:0;transform:translateX(-8px);
+  transition:all .2s;
+}
+.pc:hover .pc-arrow{opacity:1;transform:none;}
+
+/* ── SPLIT SECTION ── */
+.split-section{background:white;}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.split-visual{position:relative;}
+.split-img{
+  background:linear-gradient(135deg,#0b0e14 0%,#1a2744 100%);
+  border-radius:20px;
+  padding:48px 40px;
+  position:relative;overflow:hidden;
+  min-height:460px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.split-img::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 60% 30%,rgba(0,71,212,.25) 0%,transparent 60%);
+}
+.split-grid-pat{
+  position:absolute;inset:0;opacity:.35;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.split-stat-row{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.sstat{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:20px;
+  backdrop-filter:blur(10px);
+}
+.sstat-n{
+  font-family:var(--serif);font-size:34px;font-weight:600;color:white;
+  background:linear-gradient(135deg,#fff,#90cdf4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sstat-l{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;letter-spacing:.5px;}
+.sstat-glowing{
+  grid-column:1/-1;background:rgba(0,71,212,.2);
+  border-color:rgba(0,71,212,.4);
+  display:flex;align-items:center;gap:16px;
+}
+.sstat-glowing svg{width:24px;opacity:.8;}
+.sstat-glowing .sstat-n{font-size:22px;}
+
+.split-tag-row{
+  position:absolute;top:32px;right:32px;z-index:1;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-end;
+}
+.stag{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);
+  border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(255,255,255,.7);
+  letter-spacing:.5px;backdrop-filter:blur(8px);
+}
+
+.split-content{}
+.split-features{display:flex;flex-direction:column;gap:0;margin-top:40px;}
+.sf{
+  padding:20px 0;border-bottom:1px solid var(--line);
+  display:flex;gap:20px;align-items:flex-start;
+  transition:all .2s;cursor:none;
+}
+.sf:first-child{border-top:1px solid var(--line);}
+.sf:hover{padding-left:6px;}
+.sf-num{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--line);min-width:28px;line-height:1;}
+.sf:hover .sf-num{color:var(--blue);}
+.sf-body{}
+.sf-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.sf-desc{font-size:13px;line-height:1.6;color:var(--mid);}
+
+/* ── SOLUTIONS ── */
+.sol-section{background:var(--ink);color:white;overflow:hidden;position:relative;}
+.sol-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(ellipse at 70% 50%,rgba(0,71,212,.2) 0%,transparent 60%);
+}
+.sol-section .s-eyebrow{color:var(--cyan);}
+.sol-section .s-eyebrow::before{background:var(--cyan);}
+.sol-section .s-title{color:white;}
+.sol-section .s-body{color:rgba(255,255,255,.55);max-width:420px;margin-bottom:0;}
+.sol-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:32px;position:relative;z-index:1;}
+.sol-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;overflow:hidden;position:relative;z-index:1;
+}
+.sol-card{
+  background:rgba(255,255,255,.03);
+  padding:40px 32px;
+  transition:background .25s;cursor:none;
+  position:relative;
+}
+.sol-card:hover{background:rgba(255,255,255,.07);}
+.sol-card::after{
+  content:'';position:absolute;bottom:0;left:32px;right:32px;height:1px;
+  background:rgba(255,255,255,.06);
+}
+.sol-num{font-family:var(--serif);font-size:13px;font-weight:400;color:rgba(255,255,255,.2);margin-bottom:24px;}
+.sol-ico{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.sol-ico svg{width:22px;opacity:.8;}
+.sol-name{font-size:17px;font-weight:700;color:white;margin-bottom:10px;}
+.sol-desc{font-size:13px;line-height:1.65;color:rgba(255,255,255,.45);}
+.sol-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--cyan);
+  margin-top:16px;opacity:0;transform:translateX(-6px);transition:all .2s;
+}
+.sol-card:hover .sol-link{opacity:1;transform:none;}
+
+/* ── PROCESS ── */
+.proc-section{background:var(--white);}
+.proc-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:60px;position:relative;
+}
+.proc-steps::before{
+  content:'';position:absolute;
+  top:28px;left:calc(12.5%);right:calc(12.5%);
+  height:1px;background:var(--line);
+}
+.ps{text-align:center;padding:0 16px;position:relative;}
+.ps-circle{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  background:white;border:2px solid var(--line);
+  font-family:var(--serif);font-size:20px;font-weight:600;color:var(--muted);
+  position:relative;z-index:1;transition:all .3s;
+}
+.ps:hover .ps-circle{background:var(--blue);border-color:var(--blue);color:white;}
+.ps-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.ps-desc{font-size:13px;line-height:1.6;color:var(--mid);}
+
+/* ── WHY ── */
+.why-section{background:var(--bg);}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:2px solid var(--line);border-radius:16px;overflow:hidden;}
+.wc{
+  background:white;padding:40px;
+  display:flex;gap:24px;
+  transition:background .2s;cursor:none;
+}
+.wc:hover{background:var(--blue-lt);}
+.wc-icon{
+  width:52px;height:52px;min-width:52px;
+  border-radius:12px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+}
+.wc-icon svg{width:24px;}
+.wc:hover .wc-icon{background:var(--blue);}
+.wc-title{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.wc-desc{font-size:14px;line-height:1.65;color:var(--mid);}
+
+/* ── CTA ── */
+.cta-section{
+  background:var(--ink);color:white;
+  padding:120px 60px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'STO';
+  font-family:var(--serif);font-size:380px;font-weight:700;
+  color:rgba(255,255,255,.03);position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  white-space:nowrap;pointer-events:none;letter-spacing:-10px;
+}
+.cta-section .s-eyebrow{color:var(--cyan);justify-content:center;}
+.cta-section .s-eyebrow::before{background:var(--cyan);}
+.cta-title{
+  font-family:var(--serif);
+  font-size:clamp(36px,5.5vw,72px);
+  font-weight:300;color:white;line-height:1.1;
+  letter-spacing:-2px;margin-bottom:20px;
+}
+.cta-title strong{font-weight:700;}
+.cta-body{font-size:17px;color:rgba(255,255,255,.5);margin-bottom:48px;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-white{
+  display:inline-flex;align-items:center;gap:8px;
+  background:white;color:var(--ink);
+  font-family:var(--sans);font-size:14px;font-weight:700;
+  padding:15px 32px;border-radius:8px;text-decoration:none;
+  transition:all .2s;letter-spacing:.1px;
+}
+.btn-white:hover{background:var(--cyan);color:var(--ink);transform:translateY(-2px);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid rgba(255,255,255,.2);color:white;
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  padding:14px 30px;border-radius:8px;text-decoration:none;
+  transition:all .2s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06);}
+
+/* ── FOOTER ── */
+footer{
+  background:#070a10;
+  padding:64px 60px 32px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.foot-grid{
+  max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:52px;margin-bottom:52px;
+}
+.foot-brand .logo-box{margin-bottom:16px;}
+.foot-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.35);max-width:220px;margin-top:12px;}
+.foot-col h5{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:14px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+.foot-col ul a:hover{color:white;}
+.foot-bottom{
+  max-width:1240px;margin:0 auto;
+  padding-top:24px;border-top:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:rgba(255,255,255,.25);
+}
+.foot-bottom a{color:rgba(255,255,255,.35);text-decoration:none;}
+.foot-bottom a:hover{color:white;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+.reveal:nth-child(2){transition-delay:.08s;}
+.reveal:nth-child(3){transition-delay:.16s;}
+.reveal:nth-child(4){transition-delay:.24s;}
+.reveal:nth-child(5){transition-delay:.32s;}
+.reveal:nth-child(6){transition-delay:.40s;}
+
+@media(max-width:960px){
+  nav{padding:0 24px;}
+  .nav-menu{display:none;}
+  section{padding:64px 24px;}
+  .hs-inner{grid-template-columns:1fr;padding:0 24px;gap:40px;}
+  .hs-visual{display:none;}
+  .hero-footer{display:none;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .split-grid{grid-template-columns:1fr;}
+  .sol-grid{grid-template-columns:1fr;}
+  .proc-steps{grid-template-columns:1fr 1fr;}
+  .proc-steps::before{display:none;}
+  .why-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .cta-section{padding:72px 24px;}
+  .hero-slides{min-height:80vh;}
+}
+@media(max-width:600px){
+  .prod-grid{grid-template-columns:1fr;}
+  .proc-steps{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor">
+  <div class="cur-dot" id="curDot"></div>
+  <div class="cur-ring" id="curRing"></div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="scroll-prog" id="scrollProg"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="logo-box">ST</div>
+    <span class="logo-full">STO <span>Technologies</span></span>
+  </a>
+  <div class="nav-menu">
+    <a href="#products">Products</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="nav-btn">Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-slides">
+
+    <!-- S1 -->
+    <div class="hslide s1 active">
+      <div class="hs-bg"></div>
+      <div class="hs-inner">
+        <div class="hs-content">
+          <div class="hs-tag">Android TV Platform</div>
+          <h1 class="hs-h1">Powering the<br><strong>Next Generation<br><em>of Smart TV</em></strong></h1>
+          <p class="hs-p">Full Android TV SDK with complete CDD compliance, OTA management, and multi-DRM content protection. Built for OEMs, broadcasters, and enterprise deployments.</p>
+          <div class="hs-actions">
+            <a href="#products" class="btn-ink">Explore Products <span>→</span></a>
+            <a href="#contact" class="btn-line">Request a Demo</a>
+          </div>
+        </div>
+        <div class="hs-visual">
+          <div class="hv-card">
+            <div class="hv-chip">Android TV SDK</div>
+            <div class="hv-screen">
+              <svg class="hv-icon" viewBox="0 0 72 72" fill="none">
+                <rect x="6" y="16" width="60" height="36" rx="5" stroke="#0047d4" stroke-width="2.5"/>
+                <rect x="26" y="52" width="20" height="6" fill="#0047d4" rx="2" opacity=".4"/>
+                <circle cx="36" cy="34" r="9" stroke="#2563eb" stroke-width="2"/>
+                <path d="M32 34 L40 29.5 L40 38.5 Z" fill="#0047d4"/>
+              </svg>
+            </div>
+            <div class="hv-meta">
+              <div><div class="hv-name">STO TV Box SDK</div><div class="hv-sub">v4.2 · Android 13</div></div>
+              <div class="hv-badge">● Live</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="hslide s2">
+      <div class="hs-bg"></div>
+      <div class="hs-inner">
+        <div class="hs-content">
+          <div class="hs-tag">IoT Connectivity</div>
+          <h1 class="hs-h1">Everything.<br><strong>Connected.<br><em>Everywhere.</em></strong></h1>
+          <p class="hs-p">Industrial IoT gateways and smart device platforms with Wi-Fi 6, Bluetooth 5.0, and LTE fallback. Optimised for edge computing at scale.</p>
+          <div class="hs-actions">
+            <a href="#solutions" class="btn-ink">View Solutions <span>→</span></a>
+            <a href="#contact" class="btn-line">Talk to an Expert</a>
+          </div>
+        </div>
+        <div class="hs-visual">
+          <div class="hv-card">
+            <div class="hv-chip">IoT Platform</div>
+            <div class="hv-screen">
+              <svg class="hv-icon" viewBox="0 0 72 72" fill="none">
+                <circle cx="36" cy="36" r="18" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="36" cy="36" r="10" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+                <circle cx="36" cy="36" r="4" fill="#0284c7"/>
+                <line x1="36" y1="18" x2="36" y2="26" stroke="#0284c7" stroke-width="2"/>
+                <line x1="36" y1="46" x2="36" y2="54" stroke="#0284c7" stroke-width="2"/>
+                <line x1="18" y1="36" x2="26" y2="36" stroke="#0284c7" stroke-width="2"/>
+                <line x1="46" y1="36" x2="54" y2="36" stroke="#0284c7" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="hv-meta">
+              <div><div class="hv-name">IoT Gateway Pro</div><div class="hv-sub">Multi-protocol · LTE</div></div>
+              <div class="hv-badge">● Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="hslide s3">
+      <div class="hs-bg"></div>
+      <div class="hs-inner">
+        <div class="hs-content">
+          <div class="hs-tag">Embedded Systems</div>
+          <h1 class="hs-h1">Precision<br><strong>Compute at<br><em>Every Scale</em></strong></h1>
+          <p class="hs-p">System-on-Module platforms with ARM Cortex-A55, up to 4GB LPDDR4X, and UFS 3.1 storage. From prototype to mass production.</p>
+          <div class="hs-actions">
+            <a href="#products" class="btn-ink">See Hardware <span>→</span></a>
+            <a href="#contact" class="btn-line">Get Specifications</a>
+          </div>
+        </div>
+        <div class="hs-visual">
+          <div class="hv-card">
+            <div class="hv-chip">Embedded SOM</div>
+            <div class="hv-screen">
+              <svg class="hv-icon" viewBox="0 0 72 72" fill="none">
+                <rect x="16" y="16" width="40" height="40" rx="6" stroke="#d97706" stroke-width="2.5"/>
+                <rect x="24" y="24" width="10" height="10" rx="2" fill="#f59e0b" opacity=".7"/>
+                <rect x="38" y="24" width="10" height="10" rx="2" fill="#d97706" opacity=".7"/>
+                <rect x="24" y="38" width="10" height="10" rx="2" fill="#d97706" opacity=".7"/>
+                <rect x="38" y="38" width="10" height="10" rx="2" fill="#f59e0b" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="hv-meta">
+              <div><div class="hv-name">SOM-4G55 Module</div><div class="hv-sub">ARM · 4GB LPDDR4X</div></div>
+              <div class="hv-badge">● Ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="hslide s4">
+      <div class="hs-bg"></div>
+      <div class="hs-inner">
+        <div class="hs-content">
+          <div class="hs-tag">Enterprise Security</div>
+          <h1 class="hs-h1">Security<br><strong>You Can<br><em>Trust.</em></strong></h1>
+          <p class="hs-p">Hardware-level cryptographic security modules with TrustZone, secure boot, and DRM content protection. Certified for commercial deployment.</p>
+          <div class="hs-actions">
+            <a href="#solutions" class="btn-ink">Learn More <span>→</span></a>
+            <a href="#contact" class="btn-line">Speak to Sales</a>
+          </div>
+        </div>
+        <div class="hs-visual">
+          <div class="hv-card">
+            <div class="hv-chip">Secure Module</div>
+            <div class="hv-screen">
+              <svg class="hv-icon" viewBox="0 0 72 72" fill="none">
+                <path d="M36 12 L58 24 L58 42 C58 52 48 60 36 64 C24 60 14 52 14 42 L14 24 Z" stroke="#7c3aed" stroke-width="2.5" fill="rgba(124,58,237,.08)"/>
+                <path d="M36 22 L50 30 L50 42 C50 49 44 54 36 57 C28 54 22 49 22 42 L22 30 Z" stroke="#8b5cf6" stroke-width="1.5" fill="rgba(139,92,246,.08)"/>
+                <circle cx="36" cy="40" r="5" fill="#7c3aed"/>
+              </svg>
+            </div>
+            <div class="hv-meta">
+              <div><div class="hv-name">SecureElement SE1</div><div class="hv-sub">TrustZone · DRM</div></div>
+              <div class="hv-badge">● Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Hero Footer Nav -->
+  <div class="hero-footer" id="heroFooter">
+    <div class="hf-item active" data-slide="0">
+      <div class="hf-prog" id="prog0"></div>
+      <div class="hf-num">01</div>
+      <div class="hf-info"><div class="hf-title">Android TV Platform</div><div class="hf-desc">SDK & OS Solutions</div></div>
+    </div>
+    <div class="hf-item" data-slide="1">
+      <div class="hf-prog" id="prog1"></div>
+      <div class="hf-num">02</div>
+      <div class="hf-info"><div class="hf-title">IoT Connectivity</div><div class="hf-desc">Smart Device Platforms</div></div>
+    </div>
+    <div class="hf-item" data-slide="2">
+      <div class="hf-prog" id="prog2"></div>
+      <div class="hf-num">03</div>
+      <div class="hf-info"><div class="hf-title">Embedded Systems</div><div class="hf-desc">SOM & Compute Modules</div></div>
+    </div>
+    <div class="hf-item" data-slide="3">
+      <div class="hf-prog" id="prog3"></div>
+      <div class="hf-num">04</div>
+      <div class="hf-info"><div class="hf-title">Enterprise Security</div><div class="hf-desc">Secure Element Modules</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Android TV SDK</span>
+    <span class="marquee-item">IoT Gateways</span>
+    <span class="marquee-item">Embedded SOM</span>
+    <span class="marquee-item">Secure Modules</span>
+    <span class="marquee-item">OEM Services</span>
+    <span class="marquee-item">Enterprise IT</span>
+    <span class="marquee-item">CDD Certified</span>
+    <span class="marquee-item">Pan-India Support</span>
+    <span class="marquee-item">Android TV SDK</span>
+    <span class="marquee-item">IoT Gateways</span>
+    <span class="marquee-item">Embedded SOM</span>
+    <span class="marquee-item">Secure Modules</span>
+    <span class="marquee-item">OEM Services</span>
+    <span class="marquee-item">Enterprise IT</span>
+    <span class="marquee-item">CDD Certified</span>
+    <span class="marquee-item">Pan-India Support</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="prod-section" id="products">
+  <div class="si">
+    <div class="prod-header">
+      <div>
+        <div class="s-eyebrow">Product Portfolio</div>
+        <h2 class="s-title">Purpose-Built<br><strong>Hardware & Software</strong></h2>
+      </div>
+      <p class="s-body">Every product engineered to spec, tested in the field, and designed for long-term commercial reliability.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="pc reveal">
+        <div class="pc-num">01</div>
+        <div class="pc-tag">Android TV</div>
+        <div class="pc-name">TV Box SDK Platform</div>
+        <div class="pc-desc">Full Android TV OS with CDD compliance, OTA management, multi-app deployment, and commercial licensing support.</div>
+        <div class="pc-arrow">View specs →</div>
+      </div>
+      <div class="pc reveal">
+        <div class="pc-num">02</div>
+        <div class="pc-tag">Display</div>
+        <div class="pc-name">Smart Display Controller</div>
+        <div class="pc-desc">HDMI 2.0, HDR10 display controller modules with enterprise remote management and digital signage SDK.</div>
+        <div class="pc-arrow">View specs →</div>
+      </div>
+      <div class="pc reveal">
+        <div class="pc-num">03</div>
+        <div class="pc-tag">Connectivity</div>
+        <div class="pc-name">IoT Gateway Pro</div>
+        <div class="pc-desc">Industrial gateway with Wi-Fi 6, Bluetooth 5.0, LTE backup, and edge computing support for smart deployments.</div>
+        <div class="pc-arrow">View specs →</div>
+      </div>
+      <div class="pc reveal">
+        <div class="pc-num">04</div>
+        <div class="pc-tag">Compute</div>
+        <div class="pc-name">SOM-4G55 Module</div>
+        <div class="pc-desc">ARM Cortex-A55, 4GB LPDDR4X, UFS 3.1. High-performance system-on-module for demanding commercial applications.</div>
+        <div class="pc-arrow">View specs →</div>
+      </div>
+      <div class="pc reveal">
+        <div class="pc-num">05</div>
+        <div class="pc-tag">Security</div>
+        <div class="pc-name">SecureElement SE1</div>
+        <div class="pc-desc">Hardware cryptography, TrustZone, secure boot, and Widevine L1 DRM. Certified for enterprise and broadcast use.</div>
+        <div class="pc-arrow">View specs →</div>
+      </div>
+      <div class="pc reveal">
+        <div class="pc-num">06</div>
+        <div class="pc-tag">Networking</div>
+        <div class="pc-name">Multi-WAN Router Board</div>
+        <div class="pc-desc">Industrial router with VLAN, QoS, load balancing, and DPI. Proven in hospitality, education, and government.</div>
+        <div class="pc-arrow">View specs →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SPLIT -->
+<section class="split-section" id="about">
+  <div class="si">
+    <div class="split-grid">
+      <div class="split-visual">
+        <div class="split-img">
+          <div class="split-grid-pat"></div>
+          <div class="split-tag-row">
+            <span class="stag">CDD Certified</span>
+            <span class="stag">BIS Approved</span>
+            <span class="stag">Made in India</span>
+          </div>
+          <div class="split-stat-row">
+            <div class="sstat"><div class="sstat-n">15+</div><div class="sstat-l">Years Active</div></div>
+            <div class="sstat"><div class="sstat-n">200+</div><div class="sstat-l">Products Shipped</div></div>
+            <div class="sstat"><div class="sstat-n">50+</div><div class="sstat-l">Enterprise Clients</div></div>
+            <div class="sstat"><div class="sstat-n">99.9%</div><div class="sstat-l">Uptime SLA</div></div>
+            <div class="sstat sstat-glowing" style="grid-column:1/-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <div><div class="sstat-n">Pan-India</div><div class="sstat-l">Service &amp; support network</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="split-content">
+        <div class="s-eyebrow">About STO Technologies</div>
+        <h2 class="s-title">Engineering India's<br><strong>Digital Infrastructure</strong></h2>
+        <p class="s-body">Founded with a mission to build world-class technology products from India — STO Technologies is trusted by OEMs, broadcasters, and government entities across the country.</p>
+        <div class="split-features">
+          <div class="sf reveal"><div class="sf-num">01</div><div class="sf-body"><div class="sf-title">Android OS Expertise</div><div class="sf-desc">CDD-certified Android TV & commercial OS development with full OTA management infrastructure and licensing support.</div></div></div>
+          <div class="sf reveal"><div class="sf-num">02</div><div class="sf-body"><div class="sf-title">End-to-End Engineering</div><div class="sf-desc">In-house hardware design, BSP development, software integration, and certification — under one roof.</div></div></div>
+          <div class="sf reveal"><div class="sf-num">03</div><div class="sf-body"><div class="sf-title">Field-Proven Reliability</div><div class="sf-desc">Products running in mission-critical environments for 15+ years across broadcasting, retail, hospitality, and enterprise.</div></div></div>
+          <div class="sf reveal"><div class="sf-num">04</div><div class="sf-body"><div class="sf-title">Dedicated Support</div><div class="sf-desc">Pan-India L2/L3 service network with dedicated field engineers and 99.9% uptime SLAs.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sol-section" id="solutions">
+  <div class="si">
+    <div class="sol-header">
+      <div>
+        <div class="s-eyebrow">Solutions</div>
+        <h2 class="s-title" style="color:white">Built for<br><strong>Every Industry</strong></h2>
+      </div>
+      <p class="s-body">From content delivery to smart infrastructure — we solve real technology challenges with proven, production-ready solutions.</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card reveal">
+        <div class="sol-num">01 ——</div>
+        <div class="sol-ico"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2"><rect x="2" y="5" width="18" height="12" rx="2"/><path d="M8 17 L8 20 M14 17 L14 20"/><line x1="6" y1="20" x2="16" y2="20"/></svg></div>
+        <div class="sol-name">Broadcasting & OTT</div>
+        <div class="sol-desc">Full-stack Android TV platforms for cable, IPTV, and OTT providers. DVR, EPG, multi-DRM, and subscriber management included.</div>
+        <div class="sol-link">Learn more →</div>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">02 ——</div>
+        <div class="sol-ico"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="12" y="2" width="8" height="8" rx="1"/><rect x="2" y="12" width="8" height="8" rx="1"/><rect x="12" y="12" width="8" height="8" rx="1"/></svg></div>
+        <div class="sol-name">Smart Building & Retail</div>
+        <div class="sol-desc">Intelligent building automation, digital signage, and smart retail systems managed from a single cloud dashboard.</div>
+        <div class="sol-link">Learn more →</div>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">03 ——</div>
+        <div class="sol-ico"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="8" r="4"/><path d="M3 20 C3 16 6.5 13 11 13 C15.5 13 19 16 19 20"/></svg></div>
+        <div class="sol-name">OEM & ODM Services</div>
+        <div class="sol-desc">Custom hardware design, BSP development, factory bring-up, and certification support. Faster time to market, guaranteed.</div>
+        <div class="sol-link">Learn more →</div>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">04 ——</div>
+        <div class="sol-ico"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2"><path d="M11 3 L19 8 L19 16 C19 19 15.5 21 11 22 C6.5 21 3 19 3 16 L3 8 Z"/></svg></div>
+        <div class="sol-name">Enterprise Security</div>
+        <div class="sol-desc">Hardware-rooted security, device attestation, and enterprise MDM integration for fleet management at scale.</div>
+        <div class="sol-link">Learn more →</div>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">05 ——</div>
+        <div class="sol-ico"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2"><rect x="3" y="7" width="16" height="11" rx="2"/><path d="M7 7 L7 5 M15 7 L15 5"/><line x1="7" y1="13" x2="15" y2="13"/><line x1="7" y1="15.5" x2="12" y2="15.5"/></svg></div>
+        <div class="sol-name">Compliance & Certification</div>
+        <div class="sol-desc">CDD, BIS, TRAI, and international certification consulting. Navigate regulatory requirements with expert guidance.</div>
+        <div class="sol-link">Learn more →</div>
+      </div>
+      <div class="sol-card reveal">
+        <div class="sol-num">06 ——</div>
+        <div class="sol-ico"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="9"/><path d="M11 6v5l3 3"/></svg></div>
+        <div class="sol-name">After-Sales Support</div>
+        <div class="sol-desc">24/7 L2/L3 support, firmware maintenance, and on-site field service engineers across India.</div>
+        <div class="sol-link">Learn more →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc-section" id="process">
+  <div class="si">
+    <div class="s-eyebrow" style="justify-content:center">How We Work</div>
+    <h2 class="s-title" style="text-align:center;margin:0 auto;max-width:560px">From Idea to<br><strong>Production, Seamlessly</strong></h2>
+    <div class="proc-steps">
+      <div class="ps reveal">
+        <div class="ps-circle">01</div>
+        <div class="ps-title">Requirement Analysis</div>
+        <div class="ps-desc">Deep discovery of your product requirements, target market, and technical constraints.</div>
+      </div>
+      <div class="ps reveal">
+        <div class="ps-circle">02</div>
+        <div class="ps-title">Design & Prototype</div>
+        <div class="ps-desc">Hardware schematic, software architecture, and functional prototype delivery.</div>
+      </div>
+      <div class="ps reveal">
+        <div class="ps-circle">03</div>
+        <div class="ps-title">Build & Certify</div>
+        <div class="ps-desc">Production build, CDD testing, BIS certification, and regulatory approvals handled end-to-end.</div>
+      </div>
+      <div class="ps reveal">
+        <div class="ps-circle">04</div>
+        <div class="ps-title">Deploy & Support</div>
+        <div class="ps-desc">Mass production support, field deployment, OTA updates, and ongoing L3 engineering support.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY STO -->
+<section class="why-section" id="why">
+  <div class="si">
+    <div class="s-eyebrow">Why STO</div>
+    <h2 class="s-title">The <strong>STO Advantage</strong></h2>
+    <p class="s-body">We don't just build products — we build partnerships. Here's what sets us apart.</p>
+    <div class="why-grid">
+      <div class="wc reveal">
+        <div class="wc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3 L20 7 L20 17 L12 21 L4 17 L4 7 Z"/><path d="M9 12 L11 14 L15 10"/></svg></div>
+        <div><div class="wc-title">Certified at Every Level</div><div class="wc-desc">CDD-compliant Android builds, BIS-certified hardware, and Widevine-licensed DRM — no shortcuts, ever.</div></div>
+      </div>
+      <div class="wc reveal">
+        <div class="wc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><div class="wc-title">Faster Time-to-Market</div><div class="wc-desc">Proven frameworks and reusable modules cut your development cycle by up to 40%. Ship faster, reliably.</div></div>
+      </div>
+      <div class="wc reveal">
+        <div class="wc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 7 L12 3 L20 7 M4 7 L4 17 L12 21 M20 7 L20 17 L12 21 M4 7 L12 11 M20 7 L12 11 M12 11 L12 21"/></svg></div>
+        <div><div class="wc-title">Full-Stack Engineering</div><div class="wc-desc">Hardware design, BSP, Android OS, app development, cloud backend — everything under one roof.</div></div>
+      </div>
+      <div class="wc reveal">
+        <div class="wc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="8" cy="10" r="4"/><path d="M2 21 C2 17 4.5 14 8 14 C10 14 11.8 14.9 13 16.3"/><circle cx="17" cy="15" r="3"/><path d="M13.5 21 C13.5 18.8 15 17 17 17 C19 17 20.5 18.8 20.5 21"/></svg></div>
+        <div><div class="wc-title">Dedicated Support Team</div><div class="wc-desc">A named engineering team assigned to your project, available through every stage of the product lifecycle.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div style="position:relative;z-index:1">
+    <div class="s-eyebrow" style="justify-content:center">Let's Build Together</div>
+    <h2 class="cta-title">Ready to Ship Something<br><strong>Extraordinary?</strong></h2>
+    <p class="cta-body">From concept to production — let's talk about your next project.</p>
+    <div class="cta-btns">
+      <a href="mailto:info@stoipl.in" class="btn-white">✉ &nbsp;info@stoipl.in</a>
+      <a href="https://stoipl.in" target="_blank" class="btn-ghost">🌐 &nbsp;Visit stoipl.in</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo-box" style="background:rgba(255,255,255,.1);color:white;">ST</div>
+      <div style="font-family:var(--sans);font-weight:600;font-size:15px;color:white;margin-top:12px;margin-bottom:4px;">STO Technologies</div>
+      <p>Engineering world-class technology products from India. Smart. Connected. Reliable.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#">Android TV SDK</a></li>
+        <li><a href="#">IoT Gateway</a></li>
+        <li><a href="#">Embedded SOM</a></li>
+        <li><a href="#">Router Boards</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Solutions</h5>
+      <ul>
+        <li><a href="#">Broadcasting</a></li>
+        <li><a href="#">Smart Building</a></li>
+        <li><a href="#">OEM / ODM</a></li>
+        <li><a href="#">Enterprise IT</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 STO Technologies Pvt. Ltd. · <a href="https://stoipl.in">stoipl.in</a></span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+// ── Cursor ──
+const dot = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function animCursor(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animCursor);
+})();
+
+// ── Scroll progress ──
+const sp = document.getElementById('scrollProg');
+window.addEventListener('scroll',()=>{
+  const pct = (window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  sp.style.width=pct+'%';
+});
+
+// ── Navbar ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.boxShadow =
+    window.scrollY>20 ? '0 4px 20px rgba(0,0,0,.07)' : 'none';
+});
+
+// ── Hero Slider ──
+const slides = document.querySelectorAll('.hslide');
+const hfItems = document.querySelectorAll('.hf-item');
+const progBars = [
+  document.getElementById('prog0'),
+  document.getElementById('prog1'),
+  document.getElementById('prog2'),
+  document.getElementById('prog3'),
+];
+let cur=0, startTs=null;
+const DURATION=6000;
+
+function toSlide(i){
+  slides[cur].classList.remove('active');
+  hfItems[cur].classList.remove('active');
+  progBars[cur].style.width='0%';
+  cur=i;
+  slides[cur].classList.add('active');
+  hfItems[cur].classList.add('active');
+  startTs=null;
+}
+
+function animSlider(ts){
+  if(!startTs) startTs=ts;
+  const pct=Math.min(((ts-startTs)/DURATION)*100,100);
+  progBars[cur].style.width=pct+'%';
+  if(pct>=100){ toSlide((cur+1)%slides.length); }
+  requestAnimationFrame(animSlider);
+}
+requestAnimationFrame(animSlider);
+
+hfItems.forEach((item,i)=>{
+  item.addEventListener('click',()=>{ toSlide(i); });
+});
+
+// ── Reveal on scroll ──
+const revEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); }});
+},{threshold:0.1});
+revEls.forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>

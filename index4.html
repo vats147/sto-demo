@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STO Technologies — Precision Display & Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:    #061c12;
+  --forest2:   #0c2e1e;
+  --forest3:   #133d29;
+  --gold:      #c8a84b;
+  --gold2:     #e8c96a;
+  --gold-dim:  rgba(200,168,75,0.15);
+  --cream:     #f8f4ed;
+  --cream2:    #f0ebe0;
+  --white:     #ffffff;
+  --ink:       #1a1a1a;
+  --mid:       #6b6b6b;
+  --border:    rgba(200,168,75,0.18);
+  --border-l:  rgba(200,168,75,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--forest);
+  padding: 9px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.topbar-left { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.4px; }
+.topbar-left span { color: var(--gold); font-weight: 600; }
+.topbar-right { display: flex; gap: 28px; }
+.topbar-right a { font-size: 11px; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color .2s; }
+.topbar-right a:hover { color: var(--gold); }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--cream);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 0 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 74px;
+  transition: background .3s, box-shadow .3s;
+}
+nav.scrolled { background: rgba(248,244,237,.97); box-shadow: 0 4px 40px rgba(0,0,0,.07); }
+
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo-emblem {
+  width: 44px; height: 44px; position: relative;
+  background: var(--forest);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-emblem::before {
+  content: '';
+  position: absolute; inset: 3px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  opacity: .2;
+}
+.logo-emblem-text {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: 14px; color: var(--gold); letter-spacing: 1px; z-index: 1;
+}
+.logo-wordmark { display: flex; flex-direction: column; line-height: 1; }
+.logo-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; color: var(--forest); letter-spacing: 0.3px; }
+.logo-sub { font-size: 9px; font-weight: 600; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-top: 1px; }
+
+.nav-links { display: flex; gap: 0; }
+.nav-links a {
+  padding: 0 22px; height: 74px; line-height: 74px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.4px;
+  color: var(--mid); text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav-links a:hover { color: var(--forest); border-bottom-color: var(--gold); }
+
+.nav-cta {
+  background: var(--forest); color: var(--gold);
+  padding: 11px 26px; font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+  border: 1.5px solid var(--forest);
+  text-decoration: none; transition: all .25s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--forest);
+  min-height: 92vh; position: relative; overflow: hidden;
+  display: flex; align-items: stretch;
+}
+
+/* Hexagonal background pattern */
+.hex-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92'%3E%3Cpolygon fill='none' stroke='rgba(200,168,75,0.07)' stroke-width='1' points='40,2 78,21 78,71 40,90 2,71 2,21'/%3E%3C/svg%3E");
+  background-size: 80px 92px;
+}
+.hero-glow {
+  position: absolute; z-index: 0;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,168,75,.1) 0%, transparent 65%);
+  top: -200px; right: -100px; pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute; z-index: 0;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(19,61,41,.6) 0%, transparent 70%);
+  bottom: -100px; left: 30%; pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  width: 100%; align-items: center;
+}
+
+.hero-content { padding: 100px 64px; }
+.hero-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border);
+  padding: 8px 18px; margin-bottom: 36px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--gold);
+}
+.hero-label-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: hpulse 2s infinite; }
+@keyframes hpulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero-title {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: clamp(48px, 5.5vw, 80px); line-height: 1.05;
+  color: var(--white); margin-bottom: 28px;
+  letter-spacing: -1px;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-title .outline {
+  -webkit-text-stroke: 1px rgba(255,255,255,.25);
+  color: transparent;
+}
+
+.hero-body {
+  color: rgba(255,255,255,.5); font-size: 16px; line-height: 1.75;
+  max-width: 420px; font-weight: 300; margin-bottom: 44px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hbtn-fill {
+  background: var(--gold); color: var(--forest);
+  padding: 15px 34px; font-family: 'Outfit', sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
+  text-decoration: none; transition: all .25s;
+}
+.hbtn-fill:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(200,168,75,.35); }
+.hbtn-ghost {
+  border: 1.5px solid var(--border); color: rgba(255,255,255,.65);
+  padding: 15px 34px; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: all .25s;
+}
+.hbtn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-divider {
+  width: 1px; background: var(--border);
+  margin: 48px 0 0; height: 1px; width: 100%;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.hero-stats { display: flex; gap: 40px; margin-top: 36px; }
+.hstat .n {
+  font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700;
+  color: var(--gold); line-height: 1;
+}
+.hstat .l { font-size: 12px; color: rgba(255,255,255,.35); margin-top: 4px; letter-spacing: .5px; }
+
+/* Hero Right — rotating showcase */
+.hero-showcase {
+  position: relative; height: 100%; min-height: 92vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 64px 60px 0;
+  border-left: 1px solid var(--border-l);
+}
+.showcase-card {
+  position: absolute;
+  width: 340px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  padding: 40px 36px;
+  transition: opacity .8s, transform .8s;
+  opacity: 0; transform: translateY(20px);
+  backdrop-filter: blur(12px);
+}
+.showcase-card.active { opacity: 1; transform: translateY(0); }
+
+.sc-number {
+  font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 900;
+  color: rgba(200,168,75,.1); line-height: 1; position: absolute;
+  top: 16px; right: 20px;
+}
+.sc-icon { font-size: 52px; margin-bottom: 24px; display: block; }
+.sc-cat { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.sc-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; color: white; line-height: 1.2; margin-bottom: 14px; }
+.sc-desc { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.65; margin-bottom: 24px; font-weight: 300; }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.sc-tag { border: 1px solid var(--border); color: var(--gold); font-size: 11px; font-weight: 600; padding: 4px 11px; letter-spacing: .3px; }
+
+/* Showcase nav */
+.showcase-nav {
+  position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px;
+}
+.sc-dot { width: 24px; height: 3px; background: var(--border); cursor: pointer; transition: all .3s; }
+.sc-dot.active { background: var(--gold); width: 40px; }
+
+/* Progress ring */
+.progress-ring {
+  position: absolute; top: 40px; right: 40px;
+  width: 48px; height: 48px;
+}
+.progress-ring svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--border); stroke-width: 2; }
+.ring-fill {
+  fill: none; stroke: var(--gold); stroke-width: 2;
+  stroke-dasharray: 120; stroke-dashoffset: 120;
+  transition: stroke-dashoffset .15s linear;
+  stroke-linecap: round;
+}
+.ring-label {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: .5px;
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--gold); overflow: hidden; padding: 11px 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.ticker-track {
+  display: flex; animation: tick 30s linear infinite; width: max-content;
+}
+@keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item {
+  padding: 0 36px; white-space: nowrap;
+  font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--forest);
+  display: flex; align-items: center; gap: 14px;
+}
+.ticker-item::after { content: '✦'; font-size: 8px; opacity: .5; }
+
+/* ── SHARED SECTION CHROME ── */
+.sec { padding: 108px 64px; }
+.sec-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.sec-eyebrow::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--gold); opacity: .5; }
+.sec-title {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: clamp(34px, 4vw, 58px); line-height: 1.1; letter-spacing: -.5px;
+}
+.sec-title em { font-style: italic; color: var(--gold); }
+.sec-body { font-size: 15px; color: var(--mid); line-height: 1.75; max-width: 480px; margin-top: 16px; font-weight: 300; }
+
+/* ── PRODUCTS ── */
+#products { background: var(--cream); }
+.products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; gap: 40px; }
+.view-all { font-size: 13px; font-weight: 600; color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; letter-spacing: .3px; transition: color .2s; }
+.view-all:hover { color: var(--gold); }
+
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.pcard {
+  background: var(--white); padding: 44px 36px; position: relative; overflow: hidden;
+  transition: all .3s; cursor: default;
+}
+.pcard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  transform: scaleX(0); transform-origin: left; transition: transform .35s;
+}
+.pcard:hover::before { transform: scaleX(1); }
+.pcard:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,.1), 0 4px 16px rgba(0,0,0,.05); z-index: 1; }
+.pcard.hero-card { grid-column: 1 / span 2; background: var(--forest); }
+.pcard.hero-card .pcard-hex {
+  position: absolute; right: -30px; top: -30px;
+  width: 200px; height: 230px; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92'%3E%3Cpolygon fill='%23c8a84b' points='40,2 78,21 78,71 40,90 2,71 2,21'/%3E%3C/svg%3E");
+  background-size: 80px 92px;
+}
+
+.pcard-index { font-family: 'Playfair Display', serif; font-size: 12px; color: rgba(200,168,75,.4); letter-spacing: 2px; margin-bottom: 20px; }
+.pcard.hero-card .pcard-index { color: rgba(200,168,75,.4); }
+.pcard-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+.pcard-cat { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 9px; }
+.pcard-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; color: var(--ink); line-height: 1.2; margin-bottom: 12px; }
+.pcard.hero-card .pcard-name { color: var(--white); font-size: 28px; }
+.pcard-desc { font-size: 13px; color: var(--mid); line-height: 1.65; margin-bottom: 22px; font-weight: 300; }
+.pcard.hero-card .pcard-desc { color: rgba(255,255,255,.5); }
+.ptags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+.ptag { border: 1px solid rgba(0,0,0,.08); font-size: 11px; font-weight: 500; padding: 4px 11px; color: #555; }
+.pcard.hero-card .ptag { border-color: var(--border); color: rgba(255,255,255,.6); }
+.pcard-link { font-size: 13px; font-weight: 700; color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; letter-spacing: .3px; transition: gap .2s; }
+.pcard-link:hover { gap: 13px; }
+
+/* ── SOLUTIONS ── */
+#solutions { background: var(--forest); position: relative; overflow: hidden; }
+#solutions .hex-bg { opacity: .5; }
+#solutions .sec-title { color: var(--white); }
+#solutions .sec-body { color: rgba(255,255,255,.45); max-width: 540px; }
+
+.solutions-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 72px; align-items: start; }
+
+.sol-list { display: flex; flex-direction: column; gap: 0; }
+.sol-item {
+  padding: 28px 0; border-bottom: 1px solid var(--border-l);
+  display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start;
+  cursor: default; transition: background .2s; position: relative;
+}
+.sol-item::after { content: ''; position: absolute; left: 0; bottom: 0; top: 0; width: 3px; background: var(--gold); transform: scaleY(0); transition: transform .3s; transform-origin: bottom; }
+.sol-item:hover::after { transform: scaleY(1); }
+.sol-item:hover { padding-left: 12px; }
+.sol-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; color: rgba(200,168,75,.25); line-height: 1; padding-top: 4px; }
+.sol-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; color: var(--white); margin-bottom: 8px; }
+.sol-desc { font-size: 13px; color: rgba(255,255,255,.4); line-height: 1.65; font-weight: 300; }
+
+.sol-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sf-card {
+  background: rgba(255,255,255,.04); border: 1px solid var(--border-l);
+  padding: 28px 24px; transition: all .3s;
+}
+.sf-card:hover { background: rgba(200,168,75,.06); border-color: var(--border); transform: translateY(-4px); }
+.sf-icon { font-size: 28px; margin-bottom: 14px; }
+.sf-label { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; color: var(--white); margin-bottom: 7px; }
+.sf-desc { font-size: 12px; color: rgba(255,255,255,.35); line-height: 1.6; }
+
+/* ── ABOUT ── */
+#about { background: var(--cream2); }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual { position: relative; }
+.about-visual-main {
+  background: var(--forest2); padding: 56px 48px; position: relative; overflow: hidden;
+}
+.about-visual-main .hex-bg { opacity: .6; }
+.avm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; position: relative; z-index: 1; }
+.avm-cell { padding: 32px 24px; background: rgba(255,255,255,.03); border: 1px solid var(--border-l); }
+.avm-cell:first-child { grid-column: span 2; background: rgba(200,168,75,.06); border-color: var(--border); }
+.avm-n { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1; }
+.avm-l { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 6px; font-weight: 300; }
+.about-badge {
+  position: absolute; right: -20px; bottom: 40px;
+  background: var(--gold); padding: 16px 20px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  box-shadow: 0 16px 40px rgba(0,0,0,.15);
+}
+.ab-top { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--forest); opacity: .6; }
+.ab-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--forest); line-height: 1; }
+.about-content .sec-title { color: var(--forest); }
+.about-content .sec-body { max-width: 100%; }
+.about-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+.pill { border: 1.5px solid rgba(6,28,18,.15); color: var(--forest); font-size: 12px; font-weight: 600; padding: 7px 18px; letter-spacing: .3px; transition: all .2s; cursor: default; }
+.pill:hover { background: var(--forest); color: var(--gold); border-color: var(--forest); }
+.about-ctas { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+.about-btn-fill { background: var(--forest); color: var(--gold); padding: 13px 30px; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-decoration: none; transition: all .25s; border: 1.5px solid var(--forest); }
+.about-btn-fill:hover { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+.about-btn-out { border: 1.5px solid rgba(6,28,18,.2); color: var(--forest); padding: 13px 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all .2s; }
+.about-btn-out:hover { border-color: var(--forest); background: rgba(6,28,18,.04); }
+
+/* ── TRUST BAR ── */
+.trust-bar { background: var(--white); padding: 60px 64px; border-top: 1px solid rgba(0,0,0,.05); border-bottom: 1px solid rgba(0,0,0,.05); }
+.trust-heading { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(0,0,0,.25); margin-bottom: 40px; }
+.trust-logos { display: flex; justify-content: center; align-items: center; gap: 0; flex-wrap: wrap; }
+.tl {
+  padding: 20px 40px; border-right: 1px solid rgba(0,0,0,.07);
+  font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px;
+  color: rgba(0,0,0,.15); transition: color .2s; cursor: default;
+}
+.tl:last-child { border-right: none; }
+.tl:hover { color: var(--forest); }
+
+/* ── CONTACT ── */
+#contact { background: var(--cream); }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; margin-top: 64px; align-items: start; }
+.contact-left .sec-title { color: var(--forest); }
+.c-quote {
+  margin-top: 32px; padding: 24px 28px; border-left: 3px solid var(--gold);
+  background: rgba(200,168,75,.05);
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 16px; color: var(--forest); line-height: 1.65; font-weight: 400;
+}
+.c-details { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
+.cd-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.cd-icon { width: 40px; height: 40px; background: var(--forest); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.cd-text strong { display: block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.cd-text span { font-size: 14px; color: var(--mid); }
+
+.contact-form-box { background: var(--forest); padding: 52px 48px; position: relative; overflow: hidden; }
+.contact-form-box .hex-bg { opacity: .4; }
+.cf-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; color: var(--white); margin-bottom: 36px; position: relative; z-index: 1; }
+.cf-title em { font-style: italic; color: var(--gold); }
+.cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position: relative; z-index: 1; }
+.cf-full { grid-column: span 2; }
+.cf-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 4px; }
+.cf-group label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(200,168,75,.6); }
+.cf-group input, .cf-group select, .cf-group textarea {
+  background: rgba(255,255,255,.05); border: none; border-bottom: 1.5px solid var(--border);
+  padding: 12px 0; font-family: 'Outfit', sans-serif; font-size: 14px;
+  color: var(--white); outline: none; transition: border-color .2s;
+}
+.cf-group input::placeholder, .cf-group textarea::placeholder { color: rgba(255,255,255,.2); }
+.cf-group select { color: rgba(255,255,255,.5); }
+.cf-group select option { background: var(--forest2); color: white; }
+.cf-group input:focus, .cf-group select:focus, .cf-group textarea:focus { border-bottom-color: var(--gold); }
+.cf-group textarea { resize: none; height: 90px; }
+.cf-submit {
+  width: 100%; background: var(--gold); color: var(--forest);
+  border: none; padding: 16px;
+  font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+  transition: all .25s; margin-top: 16px; position: relative; z-index: 1;
+}
+.cf-submit:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(200,168,75,.3); }
+
+/* ── FOOTER ── */
+footer { background: var(--forest); border-top: 1px solid var(--border-l); padding: 72px 64px 36px; }
+.footer-layout { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 52px; border-bottom: 1px solid var(--border-l); }
+.f-brand-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.f-brand-desc { font-size: 13px; color: rgba(255,255,255,.3); line-height: 1.75; max-width: 280px; font-weight: 300; }
+.f-col h6 { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; opacity: .7; }
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+.f-col ul a { color: rgba(255,255,255,.3); text-decoration: none; font-size: 14px; font-weight: 300; transition: color .2s; }
+.f-col ul a:hover { color: var(--gold); }
+.footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+.f-copy { font-size: 12px; color: rgba(255,255,255,.2); font-weight: 300; }
+.f-socials { display: flex; gap: 16px; }
+.f-socials a { font-size: 12px; color: rgba(255,255,255,.2); text-decoration: none; letter-spacing: .5px; transition: color .2s; }
+.f-socials a:hover { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s ease, transform .75s ease; }
+.reveal.vis { opacity: 1; transform: translateY(0); }
+.reveal-l { opacity: 0; transform: translateX(-28px); transition: opacity .75s ease, transform .75s ease; }
+.reveal-l.vis { opacity: 1; transform: translateX(0); }
+.reveal-r { opacity: 0; transform: translateX(28px); transition: opacity .75s ease, transform .75s ease; }
+.reveal-r.vis { opacity: 1; transform: translateX(0); }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-left">Trusted by <span>500+ OEM Partners</span> across 25 countries</div>
+  <div class="topbar-right">
+    <a href="#">SDK Docs</a>
+    <a href="#">Partner Portal</a>
+    <a href="#">Support</a>
+    <a href="#">Careers</a>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav id="mainNav">
+  <a href="#" class="logo">
+    <div class="logo-emblem"><span class="logo-emblem-text">S</span></div>
+    <div class="logo-wordmark">
+      <span class="logo-name">STO Technologies</span>
+      <span class="logo-sub">Precision Display Systems</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Request a Quote</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hex-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-label"><span class="hero-label-dot"></span>Android TV · SoC · Digital Signage · IoT</div>
+      <h1 class="hero-title">
+        Where <em>Precision</em><br>
+        <span class="outline">Engineering</span><br>
+        Meets the Screen
+      </h1>
+      <p class="hero-body">Professional-grade Android TV platforms, embedded SoC modules, and enterprise digital signage systems engineered for reliability, scale, and performance.</p>
+      <div class="hero-actions">
+        <a href="#products" class="hbtn-fill">Explore Products</a>
+        <a href="#contact" class="hbtn-ghost">Schedule a Demo</a>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n" data-target="2">0</div><div class="l">Million+ Devices</div></div>
+        <div class="hstat"><div class="n" data-target="500">0</div><div class="l">OEM Partners</div></div>
+        <div class="hstat"><div class="n" data-target="25">0</div><div class="l">Countries</div></div>
+        <div class="hstat"><div class="n" data-target="6">0</div><div class="l">Years of Innovation</div></div>
+      </div>
+    </div>
+
+    <div class="hero-showcase">
+      <!-- Progress ring -->
+      <div class="progress-ring">
+        <svg viewBox="0 0 48 48" width="48" height="48">
+          <circle class="ring-bg" cx="24" cy="24" r="19"/>
+          <circle class="ring-fill" id="ringFill" cx="24" cy="24" r="19"/>
+        </svg>
+        <div class="ring-label" id="ringLabel">1/4</div>
+      </div>
+
+      <!-- Cards -->
+      <div class="showcase-card active" id="sc0">
+        <span class="sc-number">01</span>
+        <span class="sc-icon">📺</span>
+        <div class="sc-cat">Android TV Platform</div>
+        <div class="sc-name">STO Pro 4K Android TV Box</div>
+        <div class="sc-desc">Commercial-grade Android 12 platform with 4K HDR, voice control, and robust OTA management for ISPs, hotels, and enterprises.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Android 12</span>
+          <span class="sc-tag">4K HDR</span>
+          <span class="sc-tag">4GB RAM</span>
+          <span class="sc-tag">Wi-Fi 6</span>
+        </div>
+      </div>
+      <div class="showcase-card" id="sc1">
+        <span class="sc-number">02</span>
+        <span class="sc-icon">⚙️</span>
+        <div class="sc-cat">Embedded Module</div>
+        <div class="sc-name">STO-M Series Core SoC Module</div>
+        <div class="sc-desc">Drop-in system-on-module with full BSP and SDK support. Rapid OEM product development with Android CDD compliance.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Octa-Core</span>
+          <span class="sc-tag">Neural AI NPU</span>
+          <span class="sc-tag">Android/Linux</span>
+        </div>
+      </div>
+      <div class="showcase-card" id="sc2">
+        <span class="sc-number">03</span>
+        <span class="sc-icon">🖥️</span>
+        <div class="sc-cat">Digital Signage</div>
+        <div class="sc-name">SignPro Display Controller</div>
+        <div class="sc-desc">Fanless 24/7-rated media player with cloud CMS and failover playback for retail, corporate, and public signage networks.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">4K Output</span>
+          <span class="sc-tag">Cloud CMS</span>
+          <span class="sc-tag">MDM Ready</span>
+        </div>
+      </div>
+      <div class="showcase-card" id="sc3">
+        <span class="sc-number">04</span>
+        <span class="sc-icon">🌐</span>
+        <div class="sc-cat">IoT Gateway</div>
+        <div class="sc-name">STO Connect IoT Hub</div>
+        <div class="sc-desc">Edge computing gateway with multi-protocol IoT connectivity, OTA management, and real-time cloud telemetry.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Zigbee 3.0</span>
+          <span class="sc-tag">Matter</span>
+          <span class="sc-tag">Edge AI</span>
+        </div>
+      </div>
+
+      <div class="showcase-nav">
+        <div class="sc-dot active" onclick="goSC(0)"></div>
+        <div class="sc-dot" onclick="goSC(1)"></div>
+        <div class="sc-dot" onclick="goSC(2)"></div>
+        <div class="sc-dot" onclick="goSC(3)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Android TV Solutions</span>
+    <span class="ticker-item">Embedded SoC Modules</span>
+    <span class="ticker-item">Digital Signage Systems</span>
+    <span class="ticker-item">IoT Gateway Platforms</span>
+    <span class="ticker-item">OEM Manufacturing</span>
+    <span class="ticker-item">IPTV & OTT Solutions</span>
+    <span class="ticker-item">Hospitality TV Systems</span>
+    <span class="ticker-item">CDD Compliant Devices</span>
+    <span class="ticker-item">Android TV Solutions</span>
+    <span class="ticker-item">Embedded SoC Modules</span>
+    <span class="ticker-item">Digital Signage Systems</span>
+    <span class="ticker-item">IoT Gateway Platforms</span>
+    <span class="ticker-item">OEM Manufacturing</span>
+    <span class="ticker-item">IPTV & OTT Solutions</span>
+    <span class="ticker-item">Hospitality TV Systems</span>
+    <span class="ticker-item">CDD Compliant Devices</span>
+  </div>
+</div>
+
+<!-- Products -->
+<section class="sec" id="products">
+  <div class="products-header">
+    <div class="reveal-l">
+      <div class="sec-eyebrow">Product Portfolio</div>
+      <h2 class="sec-title">Hardware Designed<br>for the <em>Long Run</em></h2>
+    </div>
+    <div class="reveal-r" style="text-align:right">
+      <p class="sec-body" style="max-width:360px;text-align:right">Every product is engineered to meet the exacting demands of commercial and enterprise-scale deployments.</p>
+      <a href="#contact" class="view-all" style="display:inline-block;margin-top:16px">View Full Catalogue →</a>
+    </div>
+  </div>
+
+  <div class="products-grid reveal">
+    <div class="pcard hero-card">
+      <div class="pcard-hex"></div>
+      <div class="pcard-index">01 — Flagship</div>
+      <span class="pcard-icon">📺</span>
+      <div class="pcard-cat">Android TV Platform</div>
+      <div class="pcard-name">STO Pro 4K Android TV Box</div>
+      <div class="pcard-desc">Commercial-grade Android 12 TV platform with 4K HDR playback, Google Voice, and OTA fleet management. Built for ISPs, hospitality chains, and enterprise deployments.</div>
+      <div class="ptags">
+        <span class="ptag">Android 12</span><span class="ptag">4K HDR</span><span class="ptag">4GB RAM</span><span class="ptag">32GB eMMC</span><span class="ptag">Wi-Fi 6</span><span class="ptag">BT 5.0</span><span class="ptag">HDMI 2.1</span>
+      </div>
+      <a href="#contact" class="pcard-link">Request Datasheet →</a>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-index">02</div>
+      <span class="pcard-icon">⚙️</span>
+      <div class="pcard-cat">Embedded Module</div>
+      <div class="pcard-name">STO-M Series Core SoC</div>
+      <div class="pcard-desc">Compact system-on-module for rapid OEM product development with full BSP, Android CDD compliance, and long-term supply assurance.</div>
+      <div class="ptags"><span class="ptag">Octa-Core</span><span class="ptag">Neural AI NPU</span><span class="ptag">Android/Linux</span></div>
+      <a href="#contact" class="pcard-link">Learn More →</a>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-index">03</div>
+      <span class="pcard-icon">🖥️</span>
+      <div class="pcard-cat">Digital Signage</div>
+      <div class="pcard-name">SignPro Display Controller</div>
+      <div class="pcard-desc">Fanless, 24/7-certified media player with cloud content management and failover playback for large-scale signage networks.</div>
+      <div class="ptags"><span class="ptag">4K Output</span><span class="ptag">Cloud CMS</span><span class="ptag">Fanless</span></div>
+      <a href="#contact" class="pcard-link">Learn More →</a>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-index">04</div>
+      <span class="pcard-icon">🌐</span>
+      <div class="pcard-cat">IoT Gateway</div>
+      <div class="pcard-name">STO Connect IoT Hub</div>
+      <div class="pcard-desc">Multi-protocol IoT gateway with edge AI processing and cloud telemetry for smart home and enterprise connected deployments.</div>
+      <div class="ptags"><span class="ptag">Zigbee</span><span class="ptag">Matter</span><span class="ptag">Edge AI</span></div>
+      <a href="#contact" class="pcard-link">Learn More →</a>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-index">05</div>
+      <span class="pcard-icon">📡</span>
+      <div class="pcard-cat">IPTV / OTT</div>
+      <div class="pcard-name">STO Stream Lite STB</div>
+      <div class="pcard-desc">Entry-level set-top box for ISPs and OTT operators with HEVC decode, low-power standby, and white-label firmware support.</div>
+      <div class="ptags"><span class="ptag">Android 11</span><span class="ptag">HEVC</span><span class="ptag">White-label</span></div>
+      <a href="#contact" class="pcard-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Solutions -->
+<section class="sec" id="solutions" style="position:relative;overflow:hidden">
+  <div class="hex-bg"></div>
+  <div class="reveal">
+    <div class="sec-eyebrow" style="color:var(--gold)">Industry Solutions</div>
+    <h2 class="sec-title" style="color:white">Purpose-Built for<br><em>Every Vertical</em></h2>
+    <p class="sec-body">From hotel rooms to retail floors, from OTT headends to smart factories — STO platforms are deployed across every major use case.</p>
+  </div>
+
+  <div class="solutions-layout">
+    <div class="sol-list reveal-l">
+      <div class="sol-item">
+        <div class="sol-num">01</div>
+        <div>
+          <div class="sol-title">Hospitality & Hotel TV</div>
+          <div class="sol-desc">Android TV platforms with PMS integration, in-room casting, and centralised channel management for hotel chains and resorts.</div>
+        </div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">02</div>
+        <div>
+          <div class="sol-title">OTT & IPTV Operators</div>
+          <div class="sol-desc">White-label STB and app platforms for telecom operators, cable providers, and streaming services at any scale.</div>
+        </div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">03</div>
+        <div>
+          <div class="sol-title">Enterprise Digital Signage</div>
+          <div class="sol-desc">MDM-managed corporate display networks with real-time content scheduling, analytics, and remote device management.</div>
+        </div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">04</div>
+        <div>
+          <div class="sol-title">Retail & QSR Kiosks</div>
+          <div class="sol-desc">Dynamic POS displays, interactive menu boards, and touch kiosk controllers for retail and food service environments.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sol-features reveal-r">
+      <div class="sf-card">
+        <div class="sf-icon">🔧</div>
+        <div class="sf-label">Full SDK Support</div>
+        <div class="sf-desc">Comprehensive Android TV SDK, BSP packages, and API docs with dedicated engineering support for OEM partners.</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-icon">🔒</div>
+        <div class="sf-label">Security-First</div>
+        <div class="sf-desc">Hardware secure boot, encrypted OTA updates, and full Android CDD/GMS compliance across all product lines.</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-icon">📦</div>
+        <div class="sf-label">Flexible OEM MOQ</div>
+        <div class="sf-desc">From 100-unit pilots to mass production — full white-label customisation, packaging, and firmware branding.</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-icon">☁️</div>
+        <div class="sf-label">Cloud Fleet Manager</div>
+        <div class="sf-desc">Centralized OTA management, device telemetry, and analytics through the STO Cloud Platform.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="sec" id="about">
+  <div class="about-layout">
+    <div class="about-visual reveal-l">
+      <div class="about-visual-main">
+        <div class="hex-bg"></div>
+        <div class="avm-grid">
+          <div class="avm-cell">
+            <div class="avm-n">2M+</div>
+            <div class="avm-l">Devices deployed worldwide across 25+ countries</div>
+          </div>
+          <div class="avm-cell">
+            <div class="avm-n">500+</div>
+            <div class="avm-l">OEM & channel partners globally</div>
+          </div>
+          <div class="avm-cell">
+            <div class="avm-n">99.2%</div>
+            <div class="avm-l">Production quality rate</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="ab-top">Certified</div>
+        <div class="ab-val">ISO 9001</div>
+      </div>
+    </div>
+
+    <div class="about-content reveal-r">
+      <div class="sec-eyebrow">About STO Technologies</div>
+      <h2 class="sec-title">Powering Screens<br>Since <em>2019</em></h2>
+      <p class="sec-body">STO Technologies (STOIPL) designs and manufactures Android TV platforms, embedded SoC modules, and enterprise digital display systems for OEM partners and global operators. We combine deep hardware engineering with software expertise to deliver products that power millions of screens worldwide.</p>
+      <p class="sec-body" style="margin-top:12px">Based in Chennai, India — with customers across Asia, the Middle East, Europe, and the Americas.</p>
+      <div class="about-pills">
+        <span class="pill">Android TV / GTV</span>
+        <span class="pill">Embedded Linux</span>
+        <span class="pill">IPTV / OTT</span>
+        <span class="pill">Digital Signage</span>
+        <span class="pill">IoT Gateways</span>
+        <span class="pill">OEM Program</span>
+        <span class="pill">CDD Certified</span>
+        <span class="pill">CE / FCC / BIS</span>
+      </div>
+      <div class="about-ctas">
+        <a href="#contact" class="about-btn-fill">Partner With Us</a>
+        <a href="#solutions" class="about-btn-out">See Solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust -->
+<div class="trust-bar">
+  <div class="trust-heading">Trusted by leading operators across India &amp; beyond</div>
+  <div class="trust-logos">
+    <div class="tl">Tata Play</div>
+    <div class="tl">Airtel</div>
+    <div class="tl">Hathway</div>
+    <div class="tl">DEN Networks</div>
+    <div class="tl">Sify Technologies</div>
+  </div>
+</div>
+
+<!-- Contact -->
+<section class="sec" id="contact">
+  <div class="sec-eyebrow reveal">Contact Us</div>
+  <div class="contact-wrap">
+    <div class="contact-left reveal-l">
+      <h2 class="sec-title" style="color:var(--forest)">Let's Build<br>Something <em>Great</em><br>Together</h2>
+      <div class="c-quote">"The better the content you provide, the better the final website looks — and the same is true for every product we build together."</div>
+      <div class="c-details">
+        <div class="cd-row">
+          <div class="cd-icon">📍</div>
+          <div class="cd-text"><strong>Headquarters</strong><span>Chennai, Tamil Nadu, India</span></div>
+        </div>
+        <div class="cd-row">
+          <div class="cd-icon">📧</div>
+          <div class="cd-text"><strong>Email</strong><span>info@stoipl.in</span></div>
+        </div>
+        <div class="cd-row">
+          <div class="cd-icon">🌐</div>
+          <div class="cd-text"><strong>Website</strong><span>www.stoipl.in</span></div>
+        </div>
+        <div class="cd-row">
+          <div class="cd-icon">🕐</div>
+          <div class="cd-text"><strong>Business Hours</strong><span>Mon–Sat · 9:00 AM – 6:00 PM IST</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-box reveal-r">
+      <div class="hex-bg"></div>
+      <div class="cf-title">Send a <em>Message</em></div>
+      <div class="cf-grid">
+        <div class="cf-group"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="cf-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+        <div class="cf-group cf-full"><label>Email Address</label><input type="email" placeholder="john@company.com"></div>
+        <div class="cf-group cf-full"><label>Company / Organization</label><input type="text" placeholder="Your Company Name"></div>
+        <div class="cf-group cf-full">
+          <label>Enquiry Type</label>
+          <select>
+            <option value="">Select enquiry type...</option>
+            <option>OEM Partnership</option>
+            <option>Product Purchase</option>
+            <option>SDK / Technical Support</option>
+            <option>Custom Design Request</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="cf-group cf-full"><label>Message</label><textarea placeholder="Tell us about your project or requirements..."></textarea></div>
+      </div>
+      <button class="cf-submit" id="cfsubmit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-layout">
+    <div>
+      <div class="f-brand-logo">
+        <div class="logo-emblem"><span class="logo-emblem-text">S</span></div>
+        <div class="logo-wordmark">
+          <span class="logo-name" style="color:var(--white)">STO Technologies</span>
+          <span class="logo-sub">Precision Display Systems</span>
+        </div>
+      </div>
+      <p class="f-brand-desc">Innovating smart display technology since 2019. Building the hardware that powers tomorrow's connected world — from Chennai to global markets.</p>
+    </div>
+    <div class="f-col">
+      <h6>Products</h6>
+      <ul>
+        <li><a href="#">Android TV Boxes</a></li>
+        <li><a href="#">SoC Modules</a></li>
+        <li><a href="#">Digital Signage</a></li>
+        <li><a href="#">IoT Gateways</a></li>
+        <li><a href="#">Dev Kits</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h6>Solutions</h6>
+      <ul>
+        <li><a href="#">Hospitality</a></li>
+        <li><a href="#">OTT / IPTV</a></li>
+        <li><a href="#">Enterprise</a></li>
+        <li><a href="#">Retail</a></li>
+        <li><a href="#">OEM Program</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h6>Company</h6>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">SDK & Docs</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2025 STO Technologies Pvt. Ltd. (STOIPL). All rights reserved.</span>
+    <div class="f-socials">
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Hero showcase carousel ── */
+let cur = 0;
+const cards  = document.querySelectorAll('.showcase-card');
+const sdots  = document.querySelectorAll('.sc-dot');
+const ring   = document.getElementById('ringFill');
+const rlabel = document.getElementById('ringLabel');
+const TOTAL  = cards.length;
+const DUR    = 5000;
+let start, raf;
+
+function goSC(n) {
+  cards[cur].classList.remove('active');
+  sdots[cur].classList.remove('active');
+  cur = n;
+  cards[cur].classList.add('active');
+  sdots[cur].classList.add('active');
+  rlabel.textContent = (cur + 1) + '/' + TOTAL;
+  start = performance.now();
+}
+
+function tick(ts) {
+  if (!start) start = ts;
+  const pct = Math.min((ts - start) / DUR, 1);
+  const circumference = 2 * Math.PI * 19; // r=19
+  ring.style.strokeDasharray  = circumference;
+  ring.style.strokeDashoffset = circumference * (1 - pct);
+  if (pct >= 1) goSC((cur + 1) % TOTAL);
+  raf = requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ── Nav scroll ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+/* ── Scroll reveal ── */
+const allReveal = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), i * 90);
+  });
+}, { threshold: 0.08 });
+allReveal.forEach(el => io.observe(el));
+
+/* ── Animated counters ── */
+function animCount(el, target, suffix='') {
+  const dur = 1600, step = 16;
+  let t = 0;
+  const id = setInterval(() => {
+    t += step;
+    const v = Math.min(Math.round(target * (t / dur)), target);
+    el.textContent = v + suffix;
+    if (t >= dur) clearInterval(id);
+  }, step);
+}
+const counterIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const tgt = parseInt(el.dataset.target);
+      const suffix = el.dataset.target === '2' ? 'M+' : el.dataset.target === '500' ? '+' : '+';
+      animCount(el, tgt, suffix);
+      counterIO.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterIO.observe(el));
+
+/* ── Form submit ── */
+document.getElementById('cfsubmit').addEventListener('click', function() {
+  this.textContent = '✔ Message Received — We\'ll be in touch!';
+  this.style.background = 'var(--forest3)';
+  this.style.color = 'var(--gold)';
+  setTimeout(() => {
+    this.textContent = 'Send Message →';
+    this.style.background = '';
+    this.style.color = '';
+  }, 3500);
+});
+</script>
+</body>
+</html>
